@@ -1,0 +1,32 @@
+/* ==========================================================================
+   FUSION — SMALL-SCREEN FIXES
+   Pre-existing overflow bugs from the vanilla site's CSS, fixed during the
+   React migration. Loaded last. No colours, fonts or spacing change — these
+   only stop content from pushing the page wider than the viewport at 360px.
+   ========================================================================== */
+
+/* Grid items default to min-width:auto, so a card whose content can't shrink
+   (plan prices, tier rows) forced the 1-column grid wider than the screen. */
+.grid > * {
+  min-width: 0;
+}
+
+.plan-card__tier {
+  flex-wrap: wrap;
+}
+
+/* Two-field form rows (profile settings, signup) never wrapped on phones. */
+.form-row {
+  flex-wrap: wrap;
+}
+
+.form-row .form-field {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+/* Slide-in reveal elements start 60px off to the side; keep that offset from
+   widening the page before they animate in. */
+.reveal-clip {
+  overflow-x: clip;
+}

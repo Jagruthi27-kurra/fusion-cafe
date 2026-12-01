@@ -1,0 +1,59 @@
+/* Loading placeholders. New in the React version (the old site had none);
+   built only from existing design tokens. */
+
+.block {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    90deg,
+    var(--color-border-light) 25%,
+    var(--color-border) 37%,
+    var(--color-border-light) 63%
+  );
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-md);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-card);
+  overflow: hidden;
+}
+
+.media {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.line {
+  height: 0.9rem;
+  margin-inline: var(--space-md);
+}
+
+.short {
+  width: 40%;
+}
+
+.medium {
+  width: 70%;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation: none;
+  }
+}
